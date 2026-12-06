@@ -5,6 +5,8 @@
 
 # Weather Trip
 
+[Weather Trip 바로 열기](https://weather-trip-ten.vercel.app)
+
 날씨와 취향에 맞는 국내 여행지를 추천하는 반응형 웹사이트입니다.
 
 ## 실행
