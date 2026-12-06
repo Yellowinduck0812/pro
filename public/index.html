@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f2">
+  <meta name="description" content="날씨와 취향에 맞는 국내 여행지를 찾아보세요.">
+  <title>Weather Trip | 날씨 따라 떠나는 여행</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="weather-api.js" defer></script>
+  <script src="tourism-api.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home"><span class="brand-icon">☼</span><span>weather<span class="brand-green">trip</span><small>날씨 따라 떠나는 여행</small></span></a>
+    <nav><a href="#recommendations">여행지 추천</a><a href="#planner">여행 준비</a><a href="#safety">안전 정보</a></nav>
+    <a class="saved" href="#recommendations">♡ <span id="saved-count">0</span></a>
+  </header>
+  <main id="home">
+    <section class="hero"><div class="hero-copy"><p class="eyebrow">✦ 오늘의 날씨가 여행의 힌트가 돼요</p><h1>날씨 따라 떠나는<br><em>나만의 국내 여행</em></h1><p>여행 날짜와 취향을 골라보세요.<br>지금 가기 좋은 곳을 함께 찾아볼게요.</p><a class="button" href="#planner">여행 조건 고르기 <span>↓</span></a></div><div class="hero-art"><div class="sun">☀</div><div class="cloud">☁</div><div class="hill hill-a"></div><div class="hill hill-b"></div><div class="hero-label">오늘은 어디로 떠나볼까요?</div></div></section>
+    <section class="planner section" id="planner"><div class="section-label">01　여행 조건</div><div class="panel"><h2>어떤 여행을 떠나고 싶나요?</h2><p class="muted">출발지를 정하면 가까운 여행지를 먼저 찾아드려요.</p><div class="origin-row"><label class="origin-label" for="origin">출발지 주소 또는 장소</label><div class="origin-controls"><input id="origin" type="search" placeholder="예: 서울역, 부산 해운대구, 도로명 주소" autocomplete="street-address"><button class="location-button" id="use-location" type="button">현재 위치</button></div><p class="origin-status" id="origin-status" aria-live="polite">출발지를 입력하거나 현재 위치를 사용해 주세요.</p><div class="history-box"><div class="history-heading"><span>최근 출발지</span><button id="clear-history" type="button">기록 지우기</button></div><div id="origin-history" class="history-list"><span class="history-empty">아직 저장된 출발지가 없어요.</span></div></div></div><div class="form-grid"><label>여행 날짜<input type="date" id="travel-date"></label><label>지역<select id="region"><option>전국</option><option>서울</option><option>경기</option><option>인천</option><option>강원</option><option>충북</option><option>충남</option><option>대전</option><option>세종</option><option>전북</option><option>전남</option><option>광주</option><option>경북</option><option>대구</option><option>경남</option><option>울산</option><option>부산</option><option>제주</option></select></label><label>여행 유형<select id="travel-type"><option value="all">모두 보기</option><option value="nature">자연·바다</option><option value="culture">문화·역사</option><option value="healing">휴식·힐링</option><option value="food">맛집·카페</option></select></label><label>동행<select id="companion"><option value="friends">친구</option><option value="family">가족</option></select></label></div><div class="weather-options"><span>선호 날씨</span><button class="chip selected" data-sky="any">상관없어요</button><button class="chip" data-sky="맑음">☀ 맑은 날</button><button class="chip" data-sky="흐림">☁ 흐린 날</button><button class="chip" data-sky="비">☂ 비 오는 날</button></div><button class="button search-button" id="search">주변 여행지 추천받기 <span>→</span></button></div></section>
+    <section class="section results" id="recommendations"><div class="results-head"><div><div class="section-label">02　오늘의 추천</div><h2>지금 가기 좋은 <em>여행지</em></h2><p class="muted" id="result-summary">여행 조건에 맞춘 추천을 확인해 보세요.</p><p class="api-status" id="tourism-api-status" aria-live="polite">관광지 정보를 불러오는 중…</p><p class="api-status" id="weather-api-status" aria-live="polite">날씨 정보를 불러오는 중…</p></div><span class="result-count" id="result-count"></span></div><div id="cards" class="cards"></div></section>
+    <section class="section extras" id="planner"><article class="panel extra"><div class="section-label">TRAVEL CHECKLIST</div><h2>날씨별 준비물</h2><p class="muted">선택한 여행지와 날씨를 기준으로 준비물을 안내해요.</p><div id="packing" class="packing"><span>여행지를 선택하면 준비물을 추천해요.</span></div></article><article class="panel extra"><div class="section-label">TRIP BUDGET</div><h2>예상 여행 비용</h2><p class="muted">실제 가격 정보를 연결하면 항목별 비용을 보여드려요.</p><div class="budget"><span>교통·식비·숙박·입장료</span><b>데이터 연결 준비 중</b></div></article></section>
+    <section class="section safety panel" id="safety"><div class="safety-icon">♡</div><div><div class="section-label">TRAVEL SAFETY</div><h2>안전 정보도 확인해요</h2><p class="muted">공식 안전 데이터 연결 후 지역별 최신 정보와 출처를 표시합니다. 확인되지 않은 사고 정보는 제공하지 않아요.</p><span class="status">공식 데이터 연결 준비 중</span></div></section>
+    <aside class="notice"><b>데이터 안내</b><p>TourAPI 키를 설정하기 전에는 여행지를 데모 샘플로 보여줍니다. 날씨 API에 연결되면 선택 날짜 예보를 표시하고, 실패하면 샘플 또는 미연결 상태를 구분해 표시합니다. 비용·안전 정보는 아직 연결되지 않았어요. 관광지는 <a href="https://api.visitkorea.or.kr/" target="_blank" rel="noreferrer">한국관광공사 TourAPI</a>, 날씨는 <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a>, 주소 검색은 <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap contributors</a>를 사용합니다. 거리는 직선거리 기준입니다.</p></aside>
+  </main>
+  <footer><a class="brand" href="#home"><span class="brand-icon">☼</span><span>weather<span class="brand-green">trip</span><small>날씨 따라 떠나는 여행</small></span></a><span>여행지 추천부터 안전 정보까지, 한 번에.</span></footer>
+</body>
+</html>
+
+
