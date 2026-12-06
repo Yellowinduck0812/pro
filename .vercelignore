@@ -1,0 +1,11 @@
+# Do not upload the abandoned framework scaffold or local-only files.
+app/
+lib/
+node_modules/
+.next/
+next-env.d.ts
+postcss.config.mjs
+tsconfig.json
+.env.local
+
+
