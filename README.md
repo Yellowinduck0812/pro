@@ -1,50 +1,25 @@
 # pro
 응프 개인프로젝트
 
-
 ---
 
 # Weather Trip
 
-날씨와 여행 취향에 맞춰 국내 여행지를 탐색하는 웹사이트의 초기 틀입니다.
+날씨와 취향에 맞는 국내 여행지를 추천하는 반응형 웹사이트입니다.
 
-## 실행하기
+## 실행
 
-`index.html`을 브라우저에서 열면 됩니다. 설치할 프로그램이나 패키지가 없습니다.
+- Node.js 20 이상 필요
+- `.env.example`을 `.env.local`로 복사
+- 한국관광공사 키가 있으면 `.env.local`의 `TOUR_API_KEY`에 입력
+- `npm start` 실행 후 `http://localhost:4173` 열기
 
-## 파일
+## 배포 구성
 
-- `index.html`: 화면 구조
-- `styles.css`: 반응형 디자인
-- `app.js`: 화면 상호작용과 데모 추천 로직
+정적 화면은 `public/`에 있고 `api/tourism.js`는 TourAPI 키를 서버에서만 읽는 Vercel Function입니다. `.env.local`은 Git에 올리지 않습니다. Vercel 환경변수에 `TOUR_API_KEY`를 설정하기 전에는 샘플 관광지 목록을 보여줍니다.
 
-## 데이터 상태
+## API
 
-여행지와 날씨 값은 시연용 샘플이며 실시간 정보가 아닙니다. 실제 서비스로 확장할 때 공식 기상청·한국관광공사 API와 지도를 연결하고 출처·갱신 시각을 표시합니다. 확인되지 않은 안전 정보나 가격은 만들어서 넣지 않습니다.
-
-## Weather API
-
-선택한 날짜(오늘부터 16일 이내)의 국내 후보지 예보는 Open-Meteo Forecast API에서 가져옵니다. 응답에는 최고기온, 강수확률, 강수량, 풍속, WMO 하늘 상태 코드를 사용합니다. 요청 실패나 예보 기간 밖 날짜는 기존 샘플 데이터로 되돌리고 화면에 샘플 상태를 표시합니다. 출발지 검색은 OpenStreetMap Nominatim을 사용합니다.
-
-한국관광공사 TourAPI, 기상청 단기예보, Kakao Maps, 재난안전 공공 API는 인증 키와 서버 측 보관 설정이 필요해 아직 연결되지 않았습니다. 브라우저 코드에 비밀 키를 넣지 마세요.
-
-## API 연결 시작
-
-이 프로젝트는 정적 파일만으로 실행하지 않고, 키를 보호하기 위한 작은 Node.js 서버를 함께 사용합니다.
-
-1. `npm start` 실행
-2. `http://localhost:4173` 열기
-3. 한국관광공사 OpenAPI 포털에서 TourAPI 서비스 키를 발급받기: https://api.visitkorea.or.kr/
-4. `.env.example`을 복사해 `.env.local`로 저장하고 `TOUR_API_KEY` 값 입력
-5. 서버를 다시 시작
-
-서비스 키는 서버에서만 읽으며 브라우저로 보내지 않습니다. `.env.local`은 Git에서 제외되어 있습니다. 키를 채팅이나 공개 저장소에 올리지 마세요.
-
-현재 연결된 API:
-
-- Open-Meteo Forecast: 선택 날짜의 관광지별 날씨 예보
-- OpenStreetMap Nominatim: 출발지 주소/장소 검색
-- 한국관광공사 TourAPI: 키가 설정되면 지역·유형별 관광지 목록과 사진 조회
-
-TourAPI 키가 없거나 API 요청에 실패하면 화면은 샘플 관광지로 전환하고 상태를 표시합니다. 기상청, Kakao Maps, 안전 정보 API는 아직 연결되지 않았습니다.
-
+- Open-Meteo: 날짜별 날씨 예보
+- OpenStreetMap Nominatim: 출발지 주소 검색
+- 한국관광공사 TourAPI: 지역별 관광지 정보 (서비스 키 필요)
